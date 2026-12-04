@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Armin VPN</title>
+<style>
+body {
+  margin: 0;
+  background: #07111f;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 25px;
+}
+main {
+  max-width: 420px;
+  margin: 30px auto;
+  background: #102139;
+  padding: 25px;
+  border-radius: 25px;
+}
+.logo {
+  background: #287bff;
+  width: 70px;
+  height: 70px;
+  border-radius: 22px;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  font-size: 35px;
+  font-weight: bold;
+}
+h1 { color: #58a0ff; }
+textarea {
+  width: 95%;
+  height: 160px;
+  background: #07111f;
+  color: white;
+  border: 1px solid #287bff;
+  border-radius: 12px;
+  padding: 10px;
+  box-sizing: border-box;
+  direction: ltr;
+}
+button {
+  background: #287bff;
+  color: white;
+  border: 0;
+  padding: 14px;
+  margin: 8px;
+  border-radius: 12px;
+  font-size: 16px;
+}
+#status { color: #9bbce5; }
+small { color: #8299b5; }
+</style>
+</head>
+<body>
+<main>
+<div class="logo">A</div>
+<h1>ARMIN VPN</h1>
+<p>Created by Armin Torkamani</p>
+<h3>کانفیگ V2Ray خودت رو وارد کن</h3>
+<textarea id="config" placeholder="vless:// یا vmess://"></textarea>
+<br>
+<button onclick="saveConfig()">ذخیره کانفیگ</button>
+<button onclick="copyConfig()">کپی کانفیگ</button>
+<p id="status">آماده دریافت کانفیگ</p>
+<small>این نسخه فقط کانفیگ را ذخیره می‌کند و اتصال واقعی VPN ندارد.</small>
+</main>
+<script>
+function saveConfig() {
+  const value = document.getElementById("config").value;
+  localStorage.setItem("arminvpn", value);
+  document.getElementById("status").textContent = "کانفیگ ذخیره شد!";
+}
+function copyConfig() {
+  const value = document.getElementById("config").value;
+  if (!value) {
+    document.getElementById("status").textContent = "اول کانفیگ را وارد کن";
+    return;
+  }
+  navigator.clipboard.writeText(value);
+  document.getElementById("status").textContent = "کانفیگ کپی شد!";
+}
+document.getElementById("config").value =
+  localStorage.getItem("arminvpn") || "";
+</script>
+</body>
+</html>
